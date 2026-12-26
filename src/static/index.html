@@ -1,0 +1,1001 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College WhatsApp Chat Digest</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: rgba(17, 25, 44, 0.72);
+      --surface-solid: #11192c;
+      --surface-2: rgba(28, 40, 66, 0.58);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(52, 211, 153, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+      --radius: 18px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f6fc;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(241, 245, 249, 0.85);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(16, 185, 129, 0.5);
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #059669;
+      --accent-2: #0284c7;
+      --accent-soft: rgba(5, 150, 105, 0.11);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.11);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 18px 40px -15px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Animated ambient background orbs */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.28;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    [data-theme="light"] .orb { opacity: 0.18; }
+    .orb.o1 { width: 440px; height: 440px; background: var(--accent); top: -140px; left: -100px; }
+    .orb.o2 { width: 390px; height: 390px; background: var(--accent-2); top: 20%; right: -130px; animation-delay: -5s; }
+    .orb.o3 { width: 340px; height: 340px; background: var(--violet); bottom: -120px; left: 30%; animation-delay: -10s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.12); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.55); }
+      60% { box-shadow: 0 0 0 7px rgba(251, 113, 133, 0); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px -6px rgba(16, 185, 129, 0.55);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1.8px dashed var(--border);
+      border-radius: 14px;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--surface-2);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .drop-icon {
+      width: 48px; height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      animation: bob 3.2s ease-in-out infinite;
+    }
+    .dropzone strong { display: block; font-size: 1.04rem; margin-bottom: 4px; }
+    .dropzone span { color: var(--muted); font-size: 0.85rem; }
+
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      animation: fadeUp 0.25s ease both;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.55);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 26px -6px rgba(16, 185, 129, 0.7);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Smooth collapsible filter drawer */
+    .drawer-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1), margin-top 0.3s ease;
+    }
+    .drawer-wrap.open { grid-template-rows: 1fr; margin-top: 16px; }
+    .drawer-inner { overflow: hidden; }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    input[type="text"], input[type="number"], input[type="date"] {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .loader {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .spinner {
+      width: 17px; height: 17px;
+      border: 2.5px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--rose-soft);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      color: var(--rose);
+      font-size: 0.88rem;
+      font-weight: 500;
+      animation: fadeUp 0.25s ease both;
+    }
+
+    #results { display: none; }
+
+    .res-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .res-top h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .meta-sub { color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      cursor: pointer;
+      overflow: hidden;
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .kpi:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--kpi-color, var(--accent));
+      opacity: 0.85;
+    }
+    .kpi .num { font-size: 1.55rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    .chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .chips-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .chip.active { background: var(--blue); color: #fff; box-shadow: 0 4px 14px -3px rgba(56, 189, 248, 0.6); }
+    .chip.static { cursor: default; transform: none !important; }
+    .chip.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.45);
+    }
+
+    .search-wrap { min-width: 220px; max-width: 280px; flex: 1; }
+
+    .section-tag {
+      margin: 16px 0 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+
+    .item {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 16px;
+      animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .item:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.35);
+    }
+    .item.past { opacity: 0.62; }
+
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    .msg-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.73rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+    }
+    .sender { font-weight: 700; color: var(--text); }
+
+    .due-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+    .due-pill .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      animation: pulseDot 1.8s infinite;
+    }
+    .due-pill.undated { background: var(--amber-soft); color: var(--amber); }
+    .due-pill.undated .dot { background: var(--amber); animation: none; }
+    .due-pill.past { background: var(--surface-solid); color: var(--muted); text-decoration: line-through; }
+
+    .copy-mini {
+      margin-left: auto;
+      opacity: 0;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      background: var(--surface-solid);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+    .item:hover .copy-mini { opacity: 1; }
+    .copy-mini:hover { color: var(--text); border-color: var(--accent); }
+
+    .item-body {
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .table-wrap { overflow-x: auto; animation: fadeUp 0.35s ease both; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tbody tr { transition: background 0.15s ease; }
+    tbody tr:hover { background: var(--surface-2); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.81rem; word-break: break-all; }
+
+    a.ext-link { color: var(--blue); text-decoration: none; font-weight: 600; word-break: break-all; }
+    a.ext-link:hover { text-decoration: underline; }
+
+    pre.md-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      max-height: 540px;
+      overflow: auto;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      animation: fadeUp 0.3s ease both;
+    }
+
+    .empty { color: var(--muted); text-align: center; padding: 34px 12px; font-size: 0.92rem; }
+    .foot { margin-top: 16px; font-size: 0.77rem; color: var(--muted); text-align: center; }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      box-shadow: var(--shadow);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="ambient">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>College Chat Digest</h1>
+          <p class="subtitle">Turn noisy WhatsApp college exports (<code>.md</code>, <code>.txt</code>, <code>.jsonl</code>) into clean deadlines, announcements, files &amp; links.</p>
+        </div>
+      </div>
+      <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <section class="glass-card">
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input id="fileInput" type="file" accept=".md,.markdown,.txt,.jsonl" hidden />
+        <div class="drop-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <strong>Drop your WhatsApp <code>.md</code> chat export here, or click to upload</strong>
+        <span>100% offline &amp; local — instant NLP classification &amp; Arabic date resolution</span>
+        <div><div id="fileChip" class="file-chip" style="display:none;"></div></div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="btn-group">
+          <button id="runBtn" class="btn-primary" disabled>✨ Generate Digest</button>
+          <button id="toggleFiltersBtn" class="btn-ghost" type="button">⚙️ Filters</button>
+          <div id="loader" class="loader"><div class="spinner"></div><span>Analyzing chat…</span></div>
+        </div>
+        <button id="resetBtn" class="btn-ghost" type="button" style="display:none;">Reset Filters</button>
+      </div>
+
+      <div id="drawer" class="drawer-wrap">
+        <div class="drawer-inner">
+          <div class="filters-grid">
+            <label class="field">Last N days<input id="daysInput" type="number" min="1" placeholder="e.g. 7" /></label>
+            <label class="field">Course code<input id="courseInput" type="text" placeholder="e.g. PHY111" /></label>
+            <label class="field">From date<input id="sinceInput" type="date" /></label>
+            <label class="field">To date<input id="untilInput" type="date" /></label>
+            <label class="field">Markdown limit<input id="limitInput" type="number" min="0" value="50" /></label>
+          </div>
+          <label class="check-label">
+            <input id="waLinksInput" type="checkbox" />
+            Include WhatsApp group invite links (<code>chat.whatsapp.com</code>)
+          </label>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error-banner"></div>
+    </section>
+
+    <section id="results" class="glass-card">
+      <div class="res-top">
+        <div>
+          <h2 id="resTitle" dir="auto">Digest</h2>
+          <div id="resMeta" class="meta-sub"></div>
+        </div>
+        <div class="btn-group">
+          <button id="copyMdBtn" class="btn-ghost" type="button">Copy .md</button>
+          <button id="dlMdBtn" class="btn-ghost" type="button">Download .md</button>
+          <button id="dlJsonBtn" class="btn-ghost" type="button">Download .json</button>
+        </div>
+      </div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+      <div id="courseChips" class="chips-bar"></div>
+
+      <div class="toolbar">
+        <div id="tabs" class="tabs"></div>
+        <div class="search-wrap">
+          <input id="searchBox" type="text" placeholder="Search in this section…" />
+        </div>
+      </div>
+
+      <div id="tabContent"></div>
+      <div id="footNote" class="foot"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let currentFile = null, digest = null, activeTab = "deadlines", toastTimer = null;
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+    ));
+
+    const notify = (msg) => {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    };
+
+    // Theme toggle
+    const savedTheme = localStorage.getItem("ccd_theme") || "dark";
+    document.documentElement.dataset.theme = savedTheme;
+    $("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+    $("themeBtn").onclick = () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("ccd_theme", next);
+      $("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    };
+
+    // Filters drawer
+    $("toggleFiltersBtn").onclick = () => $("drawer").classList.toggle("open");
+
+    const setFile = (f) => {
+      if (!f) return;
+      currentFile = f;
+      $("fileChip").style.display = "inline-flex";
+      $("fileChip").textContent = `📄 ${f.name} · ${(f.size / 1024).toFixed(1)} KB`;
+      $("runBtn").disabled = false;
+      $("errorBox").style.display = "none";
+      runDigest();
+    };
+
+    $("dropzone").onclick = () => $("fileInput").click();
+    $("dropzone").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") $("fileInput").click(); };
+    $("fileInput").onchange = (e) => setFile(e.target.files[0]);
+    $("dropzone").ondragover = (e) => { e.preventDefault(); $("dropzone").classList.add("dragover"); };
+    $("dropzone").ondragleave = () => $("dropzone").classList.remove("dragover");
+    $("dropzone").ondrop = (e) => {
+      e.preventDefault();
+      $("dropzone").classList.remove("dragover");
+      if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+    };
+
+    $("resetBtn").onclick = () => {
+      ["daysInput", "courseInput", "sinceInput", "untilInput"].forEach((id) => $(id).value = "");
+      $("limitInput").value = "50";
+      $("waLinksInput").checked = false;
+      $("resetBtn").style.display = "none";
+      if (currentFile) runDigest();
+    };
+
+    const hasFilters = () =>
+      ["daysInput", "courseInput", "sinceInput", "untilInput"].some((id) => $(id).value.trim() !== "") ||
+      $("waLinksInput").checked;
+
+    async function runDigest() {
+      if (!currentFile) return;
+      $("errorBox").style.display = "none";
+      $("loader").style.display = "inline-flex";
+      $("runBtn").disabled = true;
+      $("resetBtn").style.display = hasFilters() ? "" : "none";
+
+      const fd = new FormData();
+      fd.append("file", currentFile);
+      fd.append("days", $("daysInput").value);
+      fd.append("course", $("courseInput").value);
+      fd.append("since", $("sinceInput").value);
+      fd.append("until", $("untilInput").value);
+      fd.append("limit", $("limitInput").value);
+      fd.append("include_wa_links", $("waLinksInput").checked ? "true" : "false");
+
+      try {
+        const res = await fetch("/api/digest", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed to analyze chat.");
+        if (data.empty) {
+          $("results").style.display = "none";
+          $("errorBox").textContent = data.message;
+          $("errorBox").style.display = "block";
+          return;
+        }
+        digest = data;
+        $("searchBox").value = "";
+        $("results").style.display = "block";
+        renderDashboard();
+        $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        $("errorBox").textContent = err.message;
+        $("errorBox").style.display = "block";
+      } finally {
+        $("loader").style.display = "none";
+        $("runBtn").disabled = false;
+      }
+    }
+
+    $("runBtn").onclick = runDigest;
+    $("searchBox").oninput = () => renderTab();
+
+    // Smooth number counter animation
+    function animateCount(el, target) {
+      const start = performance.now(), dur = 520;
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target).toLocaleString();
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    const prettyDate = (iso) => {
+      if (!iso) return "";
+      const [dp, tp] = iso.split("T");
+      const s = new Date(dp + "T00:00:00").toLocaleDateString(undefined,
+        { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+      return (!tp || tp === "00:00") ? s : `${s}, ${tp.slice(0, 5)}`;
+    };
+
+    const dlBlob = (txt, name, mime) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([txt], { type: mime }));
+      a.download = name;
+      a.click();
+    };
+    const slug = () => (digest?.meta?.title || "digest").replace(/[^a-z0-9_-]+/gi, "_").toLowerCase();
+
+    $("copyMdBtn").onclick = async () => {
+      if (!digest?.markdown) return;
+      await navigator.clipboard.writeText(digest.markdown);
+      notify("✅ Copied Markdown to clipboard");
+    };
+    $("dlMdBtn").onclick = () => digest && (dlBlob(digest.markdown, `${slug()}_digest.md`, "text/markdown"), notify("⬇️ Downloaded .md"));
+    $("dlJsonBtn").onclick = () => {
+      if (!digest) return;
+      const copy = { ...digest };
+      delete copy.markdown;
+      dlBlob(JSON.stringify(copy, null, 2), `${slug()}_digest.json`, "application/json");
+      notify("⬇️ Downloaded .json");
+    };
+
+    function renderDashboard() {
+      const s = digest.stats, sec = digest.sections;
+      $("resTitle").textContent = digest.meta.title || "College Chat Digest";
+      $("resMeta").textContent = `${s.date_range} · ${s.active_days} active days · ${s.total_messages.toLocaleString()} messages · ${s.unique_senders} members`;
+
+      const upcoming = sec.deadlines.filter((x) => !x.due?.is_past).length;
+      const nLinks = (digest.links.form?.length || 0) + (digest.links.study?.length || 0);
+
+      const kpis = [
+        ["deadlines", sec.deadlines.length, `Deadlines (${upcoming} active)`, "var(--rose)"],
+        ["announcements", sec.announcements.length, "Announcements", "var(--amber)"],
+        ["documents", digest.documents.length, "Shared Files", "var(--accent)"],
+        ["links", nLinks, `Forms & Links`, "var(--blue)"],
+        ["decisions", sec.decisions.length, "Decisions", "var(--violet)"],
+        ["requests", sec.requests.length, "Requests & Qs", "var(--accent-2)"],
+      ];
+      $("kpiGrid").innerHTML = kpis.map(([tab, val, lbl, col], idx) => `
+        <div class="kpi" data-jump="${tab}" style="--kpi-color:${col};animation-delay:${idx * 45}ms">
+          <div class="num" data-target="${val}">0</div>
+          <div class="lbl">${esc(lbl)}</div>
+        </div>
+      `).join("");
+      $("kpiGrid").querySelectorAll(".num").forEach((el) => animateCount(el, Number(el.dataset.target)));
+      $("kpiGrid").querySelectorAll(".kpi").forEach((el) => {
+        el.onclick = () => { activeTab = el.dataset.jump; syncTabs(); renderTab(); };
+      });
+
+      const curCourse = ($("courseInput").value || "").trim().toUpperCase();
+      const chips = $("courseChips");
+      if (s.top_courses?.length) {
+        chips.innerHTML = `<span class="chips-label">Courses:</span>` +
+          (curCourse ? `<button type="button" class="chip active" data-c="">${esc(curCourse)} ✕</button>` : "") +
+          s.top_courses.slice(0, 10).map(([c, n]) =>
+            `<button type="button" class="chip ${c === curCourse ? "active" : ""}" data-c="${esc(c)}">${esc(c)} · ${n}</button>`
+          ).join("");
+        chips.querySelectorAll("button[data-c]").forEach((b) => {
+          b.onclick = () => { $("courseInput").value = b.dataset.c; runDigest(); };
+        });
+      } else {
+        chips.innerHTML = "";
+      }
+
+      const tabList = [
+        ["deadlines", `Deadlines (${sec.deadlines.length})`],
+        ["announcements", `Announcements (${sec.announcements.length})`],
+        ["documents", `Files (${digest.documents.length})`],
+        ["links", `Links (${nLinks})`],
+        ["decisions", `Decisions (${sec.decisions.length})`],
+        ["requests", `Requests (${sec.requests.length})`],
+        ["markdown", "Markdown"],
+      ];
+      $("tabs").innerHTML = tabList.map(([id, lbl]) =>
+        `<button type="button" class="tab ${activeTab === id ? "active" : ""}" data-t="${id}">${esc(lbl)}</button>`
+      ).join("");
+      $("tabs").querySelectorAll(".tab").forEach((b) => {
+        b.onclick = () => { activeTab = b.dataset.t; syncTabs(); renderTab(); };
+      });
+
+      const sk = s.skipped || {};
+      $("footNote").textContent =
+        `Noise filtered: ${sk.noise_or_media || 0} media/filler · ${sk.chatter || 0} chatter · ` +
+        `${sk.duplicate || 0} duplicates · ${sk.deleted || 0} deleted · ${sk.system || 0} system`;
+
+      renderTab();
+    }
+
+    function syncTabs() {
+      $("tabs").querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.t === activeTab));
+    }
+
+    const courseBadges = (arr) => (arr || []).slice(0, 3).map((c) => `<span class="chip static">${esc(c)}</span>`).join("");
+
+    function cardHtml(it, isDl, idx) {
+      const due = it.due || {};
+      let badge = "";
+      if (isDl) {
+        badge = due.found
+          ? `<span class="due-pill ${due.is_past ? "past" : ""}">${due.is_past ? "" : '<span class="dot"></span>'}${esc(prettyDate(due.datetime))}</span>`
+          : `<span class="due-pill undated"><span class="dot"></span>No date detected</span>`;
+      }
+      const delay = Math.min(idx * 25, 250);
+      return `
+        <article class="item ${isDl && due.is_past ? "past" : ""}" style="animation-delay:${delay}ms">
+          <div class="item-head">
+            ${badge}
+            <span class="msg-id">${esc(it.id)}</span>
+            <span class="sender">${esc(it.sender)}</span>
+            <span>${esc((it.ts || "").replace("T", " "))}</span>
+            ${courseBadges(it.courses)}
+            ${it.forwarded ? `<span class="chip static amber">forwarded</span>` : ""}
+            <button type="button" class="copy-mini" data-copy="${esc(it.text)}">Copy</button>
+          </div>
+          <div class="item-body" dir="auto">${esc(it.text)}</div>
+        </article>`;
+    }
+
+    function bindMiniCopy(root) {
+      root.querySelectorAll("button[data-copy]").forEach((b) => {
+        b.onclick = async () => {
+          await navigator.clipboard.writeText(b.dataset.copy);
+          notify("📋 Copied message");
+        };
+      });
+    }
+
+    function renderTab() {
+      const out = $("tabContent");
+      if (!digest) return;
+      const q = ($("searchBox").value || "").trim().toLowerCase();
+      const hit = (...fs) => !q || fs.some((f) => String(f || "").toLowerCase().includes(q));
+
+      if (activeTab === "markdown") {
+        $("searchBox").style.display = "none";
+        out.innerHTML = `<pre class="md-box" dir="auto">${esc(digest.markdown)}</pre>`;
+        return;
+      }
+      $("searchBox").style.display = "";
+
+      if (activeTab === "deadlines") {
+        const all = digest.sections.deadlines.filter((i) =>
+          hit(i.text, i.sender, i.id, (i.courses || []).join(" "), i.due?.datetime, i.due?.expression));
+        if (!all.length) return (out.innerHTML = `<div class="empty">No matching deadlines.</div>`);
+        const up = all.filter((i) => !i.due?.is_past), past = all.filter((i) => i.due?.is_past);
+        out.innerHTML =
+          (up.length ? `<div class="section-tag">Upcoming &amp; Undated (${up.length})</div><div class="list">${up.map((i, k) => cardHtml(i, true, k)).join("")}</div>` : "") +
+          (past.length ? `<div class="section-tag">Past (${past.length})</div><div class="list">${past.map((i, k) => cardHtml(i, true, k)).join("")}</div>` : "");
+        return bindMiniCopy(out);
+      }
+
+      if (["announcements", "decisions", "requests"].includes(activeTab)) {
+        const arr = digest.sections[activeTab].filter((i) => hit(i.text, i.sender, i.id, (i.courses || []).join(" ")));
+        out.innerHTML = arr.length
+          ? `<div class="list">${arr.slice(0, 120).map((i, k) => cardHtml(i, false, k)).join("")}</div>`
+          : `<div class="empty">No items in this section.</div>`;
+        return bindMiniCopy(out);
+      }
+
+      if (activeTab === "documents") {
+        const docs = digest.documents.filter((d) => hit(d.name, d.sender, (d.courses || []).join(" "), d.ts));
+        if (!docs.length) return (out.innerHTML = `<div class="empty">No shared files match.</div>`);
+        out.innerHTML = `<div class="table-wrap"><table>
+          <thead><tr><th>File</th><th>Course</th><th>Shared By</th><th>Date</th><th>Shares</th></tr></thead>
+          <tbody>${docs.map((d) => `<tr>
+            <td class="mono" dir="auto">${esc(d.name)}</td>
+            <td>${courseBadges(d.courses) || "—"}</td>
+            <td>${esc(d.sender)}</td>
+            <td>${esc((d.ts || "").slice(0, 10))}</td>
+            <td>${d.count}</td>
+          </tr>`).join("")}</tbody></table></div>`;
+        return;
+      }
+
+      if (activeTab === "links") {
+        const incWa = digest.filters?.include_wa_links;
+        const groups = [["Forms & Surveys", digest.links.form || []], ["Study & Course Links", digest.links.study || []]];
+        if (incWa) groups.push(["WhatsApp Group Invites", digest.links.whatsapp || []]);
+        let html = "";
+        for (const [title, items] of groups) {
+          const f = items.filter((l) => hit(l.url, l.context, l.sender, (l.courses || []).join(" ")));
+          if (!f.length) continue;
+          html += `<div class="section-tag">${esc(title)} (${f.length})</div><div class="list">` +
+            f.map((l, k) => `<article class="item" style="animation-delay:${Math.min(k * 25, 220)}ms">
+              <div class="item-head">
+                <span class="msg-id">${esc(l.id)}</span>
+                <span class="sender">${esc(l.sender)}</span>
+                <span>${esc((l.ts || "").slice(0, 10))}</span>
+                ${courseBadges(l.courses)}
+              </div>
+              <div><a class="ext-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url)}</a></div>
+              ${l.context ? `<div class="item-body" style="color:var(--muted);font-size:0.85rem;margin-top:4px" dir="auto">${esc(l.context)}</div>` : ""}
+            </article>`).join("") + `</div>`;
+        }
+        if (!incWa && (digest.links.whatsapp || []).length) {
+          html += `<div class="foot">Hid ${digest.links.whatsapp.length} WhatsApp invite links (enable in ⚙️ Filters to view).</div>`;
+        }
+        out.innerHTML = html || `<div class="empty">No links match.</div>`;
+      }
+    }
+  </script>
+</body>
+</html>

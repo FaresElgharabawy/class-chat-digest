@@ -1,0 +1,25 @@
+{
+  "classification": [
+    {
+      "model": "BoW + LogisticRegression",
+      "accuracy": 0.90625,
+      "macro_f1": 0.9068889475858612
+    },
+    {
+      "model": "TF-IDF + LogisticRegression",
+      "accuracy": 0.96875,
+      "macro_f1": 0.9687470698546649
+    },
+    {
+      "model": "word2vec average + LogisticRegression",
+      "accuracy": 0.9125,
+      "macro_f1": 0.9128654307207359
+    }
+  ],
+  "dates": {
+    "total": 30,
+    "right_date": 30,
+    "with_time": 14,
+    "right_time": 14
+  }
+}

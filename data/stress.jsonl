@@ -1,0 +1,40 @@
+{"text": "coffee is life", "label": "chatter", "id": "str-0001", "ts": "2026-11-11T19:00"}
+{"text": "الجروب بقى هادي أوي", "label": "chatter", "id": "str-0002", "ts": "2026-11-04T11:35"}
+{"text": "ya gama3a, 7ad ye2dar yegiib el sheet?", "label": "request", "id": "str-0003", "ts": "2026-11-09T22:36"}
+{"text": "momken 7ad yeshra7li el attention?", "label": "request", "id": "str-0004", "ts": "2026-11-07T04:08"}
+{"text": "final: baseline first then BERT", "label": "decision", "id": "str-0005", "ts": "2026-11-04T09:24"}
+{"text": "قررنا نستخدم داتا سينثيتيك عشان الخصوصية", "label": "decision", "id": "str-0006", "ts": "2026-11-26T09:31"}
+{"text": "محتاج حد يراجع الكود بتاعي النهارده", "label": "request", "id": "str-0007", "ts": "2026-11-12T08:17"}
+{"text": "hahahaha bgd", "label": "chatter", "id": "str-0008", "ts": "2026-11-20T07:15"}
+{"text": "لازم نرفع الشيت قبل 12", "label": "deadline", "id": "str-0009", "ts": "2026-11-19T03:13"}
+{"text": "we agreed to split the report into 2 parts", "label": "decision", "id": "str-0010", "ts": "2026-11-27T18:40"}
+{"text": "lol same", "label": "chatter", "id": "str-0011", "ts": "2026-11-13T07:52"}
+{"text": "mashi, el meeting el sabt fel library", "label": "decision", "id": "str-0012", "ts": "2026-11-24T22:16"}
+{"text": "3ayez el sheet yekhalas bokra el sobh", "label": "deadline", "id": "str-0013", "ts": "2026-11-12T16:56"}
+{"text": "أنا زهقان من المذاكرة بجد", "label": "chatter", "id": "str-0014", "ts": "2026-11-17T16:23"}
+{"text": "يلا بينا ناكل حاجة", "label": "chatter", "id": "str-0015", "ts": "2026-11-28T02:50"}
+{"text": "khalas, hanekhtar afdal model 3ala F1", "label": "decision", "id": "str-0016", "ts": "2026-11-24T17:17"}
+{"text": "اتفقنا كل واحد يكتب 5 رسايل", "label": "decision", "id": "str-0017", "ts": "2026-11-01T19:50"}
+{"text": "el gaw 7ar awi el naharda", "label": "chatter", "id": "str-0018", "ts": "2026-11-25T05:45"}
+{"text": "I am so tired", "label": "chatter", "id": "str-0019", "ts": "2026-11-13T17:35"}
+{"text": "أنا نمت 4 ساعات بس", "label": "chatter", "id": "str-0020", "ts": "2026-11-19T03:01"}
+{"text": "please send me the repo link", "label": "request", "id": "str-0021", "ts": "2026-11-24T20:33"}
+{"text": "الاسايمنت بيتقفل النهارده 11:59 بالليل", "label": "deadline", "id": "str-0022", "ts": "2026-11-24T00:07"}
+{"text": "can someone send the dataset link?", "label": "request", "id": "str-0023", "ts": "2026-11-10T18:21"}
+{"text": "deadline el project 3/12, matnsosh", "label": "deadline", "id": "str-0024", "ts": "2026-11-07T15:57"}
+{"text": "han3mel el presentation bel 3arabi", "label": "decision", "id": "str-0025", "ts": "2026-11-27T15:55"}
+{"text": "3ayez 7ad ysa3edni fel data", "label": "request", "id": "str-0026", "ts": "2026-11-21T23:58"}
+{"text": "anyone 3ando el slides? yeb3ethomli", "label": "request", "id": "str-0027", "ts": "2026-11-15T17:45"}
+{"text": "الامتحان بكره ومفيش وقت خالص", "label": "deadline", "id": "str-0028", "ts": "2026-11-24T14:34"}
+{"text": "المشروع لازم يخلص قبل يوم الخميس عشان الدكتور مسافر", "label": "deadline", "id": "str-0029", "ts": "2026-11-13T19:03"}
+{"text": "el report due next Thursday, 5alas", "label": "deadline", "id": "str-0030", "ts": "2026-11-16T14:48"}
+{"text": "مين معاه الكتاب PDF يرفعه", "label": "request", "id": "str-0031", "ts": "2026-11-20T19:23"}
+{"text": "does anyone have last year's questions?", "label": "request", "id": "str-0032", "ts": "2026-11-07T19:44"}
+{"text": "5alas etfa2na, we will use TF-IDF", "label": "decision", "id": "str-0033", "ts": "2026-11-22T22:56"}
+{"text": "el decision: 4 groups, kol group 3 members", "label": "decision", "id": "str-0034", "ts": "2026-11-06T05:54"}
+{"text": "el assignment bta3 NLP lazem yetsalem bokra", "label": "deadline", "id": "str-0035", "ts": "2026-11-10T00:02"}
+{"text": "el submission byekhalas youm el had", "label": "deadline", "id": "str-0036", "ts": "2026-11-22T14:15"}
+{"text": "el doctor wa2af 3ala el idea", "label": "decision", "id": "str-0037", "ts": "2026-11-03T19:15"}
+{"text": "el match kan gameel embare7", "label": "chatter", "id": "str-0038", "ts": "2026-11-07T21:53"}
+{"text": "7ad 3ando el recording? lazem asma3o", "label": "request", "id": "str-0039", "ts": "2026-11-13T04:21"}
+{"text": "lab report due Friday 11pm", "label": "deadline", "id": "str-0040", "ts": "2026-11-14T23:25"}
